@@ -1,21 +1,22 @@
 import mongoose from "mongoose";
-import { DATABASE_NAME } from "./constants";
+import { DATABASE_NAME } from "../constants.js";
+import express from "express";
 
 
-
+const app=express();
 
 const connectDb=async()=>{
     try {
-        await mongoose.connect(`${process.env.MONGO_URI}/${DATABASE_NAME}`,
-            app.on('error', (error) => {
-                console.error("Error:", error);
-            })
-             app.listen(process.env.PORT, () => {
-                console.log(`Server is running on port ${process.env.PORT}`);
-            })
-        )
+        const connectionInstance=await mongoose.connect(`${process.env.MONGO_URI}/${DATABASE_NAME}`);
+        console.log("Database connected successfully");
+       // console.log("connectionsInstance",connectionInstance);
     }catch (error) {
         console.error("Error:", error);
-        throw error;
+        process.exit(1);
     }
 } 
+
+export default connectDb;
+
+
+

@@ -1,1 +1,1 @@
-export const DB_NAME = 'chaiourcode   ';
+export const DATABASE_NAME = 'chaiourcode';
